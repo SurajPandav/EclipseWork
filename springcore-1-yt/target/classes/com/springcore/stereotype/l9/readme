@@ -1,0 +1,10 @@
+@component annotation= it is used on class if you want to make bean of that class without declaring bean of that class in xml file
+
+@value annotation= it used to set value to the variable of that class
+
+@Component("s1")   this way you can set name of bean of that class
+
+if you have list in your class and you want to set value of that list the you need to first make standalone list in xml file and use it with @value annotation
+
+<context:component-scan base-package="com.springcore.stereotype.l9"></context:component-scan> you need to write this in your xml file
+

@@ -1,0 +1,7 @@
+
+autowiring using annotation:
+
+1)@Autowired annotaion= it is used on property i.e variable name or setter method or constructor.
+it does autowiring byType 
+
+2)@Qualifier annotation=if you want autowiring byName then you have to use @Qualifier annotation below @Autowired annotation

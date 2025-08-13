@@ -1,0 +1,4 @@
+by default scope is singleton= that is spring will give you same instance of bean for every class obj
+prototype= in this scope spring will give different instance of bean for every class obj 
+
+do check spring bean scope on google   

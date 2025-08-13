@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="
+ http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+ http://www.springframework.org/schema/beans/spring-beans.xsd
+ http://www.springframework.org/schema/context
+ http://www.springframework.org/schema/context/spring-context.xsd">
+
+<!-- Auto wiring Using Xml -->
+
+
+	<bean class="com.springcore.autowire.l6.Address" name="address">
+	<property name="street" value="Temp road"/>
+	<property name="city" value="delhi"/>
+	</bean>
+	
+	
+	
+	
+	<!--1. Auto wiring-:byName -->
+	<!-- note:here the dependent class should have the same obj reference variable name as name of the bean on which dependent class is depended   -->
+	<!-- i.e here Emp is dependent class and has 'address' variable name as obj reference of Address class
+	and bean of Address class has name 'address' so this both bean name and variable name should be same -->
+	  <bean class="com.springcore.autowire.l6.Emp" name="emp1" autowire="byName"/>
+	
+<!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->	
+	
+	
+	
+	
+	
+	<!-- 2.Auro wiring-:byType -->
+	<!-- here it checks the type of bean if bean type matches with the object type prejent in dependent class then it gives result  -->
+	<!-- here in dependent class object is of type Address and in xml file bean is available which is of type Address so it matches...but it finds two beans of same type it gives exception -->
+ 	<bean class="com.springcore.autowire.l6.Emp" name="emp2" autowire="byType"/>    
+	
+	<!-- 3.Auto wiring-constructor: -->
+     <bean class="com.springcore.autowire.l6.Emp" name="emp3" autowire="constructor"/>
+
+</beans>

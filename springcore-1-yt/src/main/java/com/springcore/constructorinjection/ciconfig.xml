@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="
+ http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+ http://www.springframework.org/schema/beans/spring-beans.xsd
+ http://www.springframework.org/schema/context
+ http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+
+	<bean class="com.springcore.constructorinjection.Certificate"
+		name="cer" c:cname="java spring" />   <!-- 3rd way -->
+		
+
+	<bean class="com.springcore.constructorinjection.Person"
+		name="Personb">
+		<constructor-arg>
+			<value>Suraj</value>           <!-- 1st way -->
+		</constructor-arg>
+
+		<constructor-arg value="333" />    <!-- 2nd way -->
+
+		<constructor-arg  ref="cer" />
+
+		<constructor-arg>
+			<list>
+				<value>9395696324</value>
+				<value>6795789324</value>
+				<value>1455696324</value>
+
+			</list>
+		</constructor-arg>
+	</bean>
+	
+	
+	<!-- ambigyity problem eg  refer addition class -->
+	<bean class="com.springcore.constructorinjection.Addition" name="add">
+	<constructor-arg value="12" type="int" index="0"/>
+	<constructor-arg value="100" type="int"  index="1"/>
+		</bean>
+	
+</beans>

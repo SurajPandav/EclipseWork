@@ -1,0 +1,25 @@
+
+*****theory behind making connection******
+
+1)spring JDBC provides class 'JdbcTemplates' which has all important method to perform operation with database.
+
+2)to make connection with database we need 'dataSource' interface object,but we can't make object of interface so their is class named 'DriverManagerdatasource' which implements 'dataSource' interface so now we can make object of that class.This class has some properties i.e variables like DriverClassName,url,username,password which is used to make connection with database.
+
+3)so in order to make connection with database we need to make object of 'DriverManagerdatasource' class and set the all variables with values, then we need to make object of 'JdbcTemplet' class then we need to pass or set object of 'DriverManagerdatasource' to 'JdbcTemplate' class object. 
+
+4)then we need to use JdbcTemplate class methods to execute query. 
+
+5) so basically JdbcTemplate class is dependant on DriverManagerdatasource class. 
+
+***************************************************************************************
+
+so in this practical we have used beans to perform all operations.
+
+1)so now we know that we need JdbcTemplate class object 
+2)so now we need to make two beans jdbcTemplate of JdbcTemplate class and ds of  DriverManagerdatasource class.
+3)in ds bean we need to set property like driverclassName,url,username,password.
+4)in jdbcTemplate bean we need ds bean object because JdbcTemplate is dependent on DriverManagerdatasource
+5)also here StudentDaoImpl class is dependent on jdbcTemplate bean i,e StudentDaoImpl bean need jdbcTemplate bean obj
+
+6)because of bean concept here we just need to make StudentDaoImpl/StudentDao object to perform all operation.
+i.e it reduced effort of making object of DriverManagerdatasource,jdbcTemplate.ioc container handling all dependencies.
